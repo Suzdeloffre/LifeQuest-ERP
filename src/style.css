@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Styles globaux de base — ambiance « papier chaud / cosy ». */
+@layer base {
+  html,
+  body,
+  #app {
+    @apply h-full;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    /* Léger grain / texture chaleureuse en fond. */
+    background-image: radial-gradient(rgba(120, 90, 60, 0.04) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
+/* Composants utilitaires réutilisables — boutons en pilule, cartes papier. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-cream disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white shadow-sm hover:bg-brand-600 hover:shadow active:translate-y-px focus:ring-brand-400;
+  }
+  .btn-secondary {
+    @apply btn border border-brand-200 bg-paper text-brand-700 hover:bg-brand-50 focus:ring-brand-300;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white shadow-sm hover:bg-red-600 active:translate-y-px focus:ring-red-400;
+  }
+  .input {
+    @apply w-full rounded-xl border border-stone-300/80 bg-white/80 px-3 py-2 text-sm text-ink shadow-sm placeholder:text-stone-400 focus:border-brand-400 focus:outline-none focus:ring-1 focus:ring-brand-400;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-stone-500;
+  }
+  .card {
+    @apply rounded-2xl border border-stone-200/70 bg-paper shadow-sm;
+  }
+}
