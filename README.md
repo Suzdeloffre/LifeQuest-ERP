@@ -92,4 +92,19 @@ la base. Le binaire WASM est **bundlé localement** (aucun appel réseau externe
 
 ---
 
+## 🔁 Récurrence (moteur partagé avec ToDoToday)
+
+`src/recurrence/` contient le moteur de récurrence, identique à celui de l'application Android ToDoToday :
+même format de règle, mêmes résultats. La référence commune est dans `shared/recurrence/` :
+
+- `SPEC.md` : format de la règle (jours, semaines, mois, années ; « le 2e mardi », « le dernier jour » ;
+  calendrier fixe ou à partir de la réalisation) et modèle des tâches récurrentes (séries, occurrences) ;
+- `vectors.json` : 25 cas de test que **toutes** les implémentations doivent passer.
+
+```bash
+npm test   # lance les 25 cas partagés (Vitest)
+```
+
+---
+
 Projet personnel — portfolio : https://suzdeloffre.github.io/portfolio-BUT3/
